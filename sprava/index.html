@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<title>Správa webu Stonehunter</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="../ikona.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../pismo/pismo.css?v=3">
+<link rel="stylesheet" href="sprava.css?v=3">
+</head>
+<body>
+<header><strong>Správa webu stonehunter.eu</strong><a href="../index.html">Zpět na web</a></header>
+
+<main id="prihlaseni" hidden>
+  <h1>Přihlášení majitele</h1>
+  <p>Heslo stačí zadat jednou, tento počítač si ho zapamatuje.</p>
+  <form id="f-prihl">
+    <input type="text" name="username" value="stonehunter-eu" autocomplete="username" hidden>
+    <label>Heslo <input id="klic" type="password" autocomplete="current-password" required></label>
+    <p id="prihl-chyba" class="chyba" role="alert"></p>
+    <button class="hlavni">Přihlásit</button>
+  </form>
+</main>
+
+<main id="spojeni" hidden>
+  <h1>Nejde se připojit</h1>
+  <p>Zkontrolujte internet a zkuste to znovu.</p>
+  <button id="znovu" class="hlavni">Zkusit znovu</button>
+</main>
+
+<main id="prace" hidden>
+  <div id="pridat" class="volby">
+    <label class="hlavni soubory">Přidat fotky<input id="soubory0" type="file" accept="image/*" multiple></label>
+    <label class="hlavni soubory">Přidat video<input id="film0" type="file" accept="video/*" multiple></label>
+    <button id="yt0">Video z YouTube</button>
+    <button id="nova-sekce">Nová sekce</button>
+  </div>
+  <p id="pridat-rada" class="rada">Vyberte fotky nebo videa, klidně víc najednou, zmenší se samy. Pak zvolíte, kam na webu patří. Video může mít asi čtyři minuty, delší patří na YouTube.</p>
+  <form id="f-sekce" hidden>
+    <label><span id="sekce-popis"></span><input id="sekce-nazev" autocomplete="off" maxlength="40" placeholder="např. Cesty"></label>
+    <label>Anglicky (nemusíte vyplnit)<input id="sekce-en" lang="en" autocomplete="off" maxlength="40" placeholder="např. Travels"></label>
+    <p id="sekce-chyba" class="chyba" role="alert"></p>
+    <div class="volby"><button class="hlavni">Uložit sekci</button><button type="button" id="sekce-zrus">Zrušit</button></div>
+  </form>
+  <section id="uprava" hidden>
+    <h1 id="u-nadpis"></h1>
+    <div class="pole">
+      <label id="kam-obal" class="cela">Kam to dát<select id="p-kam"></select></label>
+      <label>Sekce<select id="p-sekce"></select></label>
+      <label>Datum (nemusíte vyplnit)<input id="p-datum" autocomplete="off" placeholder="např. 30. 10. 2026 nebo 10/2026"></label>
+      <div id="nova-obal" class="cela pole" hidden>
+        <label>Název nové sekce<input id="p-nova" autocomplete="off" maxlength="40" placeholder="např. Cesty"></label>
+        <label>Anglicky (nemusíte vyplnit)<input id="p-nova-en" lang="en" autocomplete="off" maxlength="40" placeholder="např. Travels"></label>
+      </div>
+      <label class="cela">Název<input id="p-nazev" autocomplete="off" placeholder="např. Uriah Heep"></label>
+      <label class="cela">Místo nebo upřesnění (nemusíte vyplnit)<input id="p-misto" autocomplete="off" placeholder="např. Koncert v Praze"></label>
+      <label class="cela">Pár vět k tomu (nemusíte vyplnit)<textarea id="p-text" rows="3"></textarea></label>
+      <details id="anglicky" class="cela">
+        <summary>Anglické texty (nemusíte vyplnit)</summary>
+        <p class="rada">Co tu nevyplníte, ukáže se i na anglické verzi česky. Políčko pro anglický popisek se objeví také u každé fotky a videa.</p>
+        <div class="pole">
+          <label class="cela">Název anglicky<input id="p-nazev-en" lang="en" autocomplete="off"></label>
+          <label class="cela">Místo nebo upřesnění anglicky<input id="p-misto-en" lang="en" autocomplete="off"></label>
+          <label class="cela">Pár vět anglicky<textarea id="p-text-en" lang="en" rows="3"></textarea></label>
+        </div>
+      </details>
+    </div>
+    <h2>Fotky a videa</h2>
+    <div class="volby">
+      <label class="soubory">Přidat fotky<input id="soubory" type="file" accept="image/*" multiple></label>
+      <label class="soubory">Přidat video<input id="film" type="file" accept="video/*" multiple></label>
+      <button id="pridat-yt">Video z YouTube</button>
+    </div>
+    <form id="f-yt" hidden><label>Odkaz na video z YouTube<input id="yt" placeholder="https://youtu.be/…" autocomplete="off"></label><p id="yt-chyba" class="chyba" role="alert"></p><button>Vložit video</button></form>
+    <p class="rada">Můžete vybrat víc souborů najednou, zmenší se samy. Video může mít asi čtyři minuty, delší patří na YouTube. Na webu budou ve stejném pořadí jako tady, změníte ho šipkami.</p>
+    <ol id="media"></ol>
+  </section>
+
+  <div id="seznam-obal">
+    <h2>Co už na webu je</h2>
+    <label class="hledani">Hledat <input id="hledat" type="search" placeholder="např. Bobrová" autocomplete="off"></label>
+    <div id="seznam"></div>
+    <h2>Sekce v nabídce</h2>
+    <p class="rada">Pořadí změníte šipkami. Prázdná sekce se na webu ukáže, až do ní něco přidáte.</p>
+    <div id="sekce"></div>
+    <section id="nastav-heslo" hidden>
+      <h2>Heslo pro majitele</h2>
+      <p>Tímto heslem se bude majitel přihlašovat na každém počítači. Aspoň 12 znaků, bezpečnější je několik slov za sebou.</p>
+      <form id="f-heslo">
+        <label>Nové heslo <input id="heslo1" type="password" autocomplete="new-password" required></label>
+        <label>Ještě jednou <input id="heslo2" type="password" autocomplete="new-password" required></label>
+        <p id="heslo-chyba" class="chyba" role="alert"></p>
+        <button class="hlavni">Nastavit heslo</button>
+      </form>
+    </section>
+    <p class="konec"><button id="odhlasit">Odhlásit tento počítač</button></p>
+  </div>
+
+  <div id="lista" hidden>
+    <p id="stav" role="status"></p>
+    <button id="prerusit" hidden>Zrušit zmenšování</button>
+    <div id="ulozeni" hidden>
+      <button id="ulozit" class="hlavni">Uložit na web</button>
+      <button id="zahodit">Zavřít bez uložení</button>
+    </div>
+  </div>
+</main>
+
+<script src="../spolecne.js?v=3"></script>
+<script src="video.js?v=3"></script>
+<script src="heslo.js?v=3"></script>
+<script src="sprava.js?v=4"></script>
+</body>
+</html>
