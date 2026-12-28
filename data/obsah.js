@@ -1,7 +1,7 @@
 window.OBSAH = {"sekce":[
 {"id":"eventy","nazev":"Eventy","nazev_en":"Events"},
-{"id":"teren","nazev":"Práce v terénu","nazev_en":"Field work"},
 {"id":"mineraly","nazev":"Minerály","nazev_en":"Minerals"},
+{"id":"teren","nazev":"Práce v terénu","nazev_en":"Field work"},
 {"id":"brousene","nazev":"Broušené kameny","nazev_en":"Faceted stones"}],"akce":[
 {"id":"uriah-heep-praha","sekce":"eventy","nazev":"Uriah Heep","misto":"Koncert v Praze","misto_en":"Concert in Prague","datum":"2026-10-30","media":[
   {"film":"heep-koncert.mp4","w":1920,"h":823,"delka":86},
