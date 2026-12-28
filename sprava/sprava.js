@@ -5,6 +5,8 @@
   const V = window.VIDEO, H = window.HESLO, $ = id => document.getElementById(id);
   const repo = 'martinriha223-a11y/stonehunter-eu'; // kam se ukládá; heslo majitele je přístupový klíč k tomuto úložišti
   const PAMET = 'sprava-eu';
+  // zápisy jsou veřejné, proto bez skutečného e-mailu
+  const AUTOR = { name: 'Stonehunter', email: '373955376+martinriha223-a11y@users.noreply.github.com' };
   const MISTO = 950e6; // celý web smí mít na GitHub Pages nejvýš 1 GB
   let O = { sekce: [], akce: [] }, klic = '', bezi = false, sekceId = null;
   const jmenoSekce = id => O.sekce.find(s => s.id === id)?.nazev || '';
@@ -60,7 +62,7 @@
       const tree = [...bloby, ...smazat.filter(c => jsou.has(c)).map(path => ({ path, mode: '100644', type: 'blob', sha: null })),
         { path: 'data/obsah.js', mode: '100644', type: 'blob', content: zapis(u.obsah) }];
       const strom = await gh('/git/trees', 'POST', { base_tree: u.strom, tree });
-      const zap = await gh('/git/commits', 'POST', { message: zprava, tree: strom.sha, parents: [u.hlava] });
+      const zap = await gh('/git/commits', 'POST', { message: zprava, tree: strom.sha, parents: [u.hlava], author: AUTOR });
       try { await gh(`/git/refs/heads/${u.vetev}`, 'PATCH', { sha: zap.sha }); O = u.obsah; return; }
       catch (e) { if (e.status !== 422 || pokus > 1) throw e; } // někdo uložil mezitím: načíst znovu
     }
